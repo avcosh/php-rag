@@ -1,0 +1,61 @@
+{
+    "event": "ONIMBOTMESSAGEADD",
+    "event_handler_id": "1228",
+    "data": {
+        "BOT": {
+            "4918": {
+                "BOT_ID": "4918",
+                "BOT_CODE": "x7qd417ydm7uvyvr"
+            }
+        },
+        "PARAMS": {
+            "MESSAGE": "Тариф базовый это что?",
+            "TEMPLATE_ID": "6c50a47e-c735-4eb0-9d02-bddd6bfe1e6a",
+            "MESSAGE_TYPE": "P",
+            "FROM_USER_ID": "1478",
+            "DIALOG_ID": "1478",
+            "TO_CHAT_ID": "10296",
+            "AUTHOR_ID": "1478",
+            "SYSTEM": "N",
+            "TO_USER_ID": "4918",
+            "PUSH": "Y",
+            "PUSH_IMPORTANT": "N",
+            "RECENT_SKIP_AUTHOR": "N",
+            "CONVERT": "N",
+            "SKIP_COMMAND": "N",
+            "SKIP_COUNTER_INCREMENTS": "N",
+            "SILENT_CONNECTOR": "N",
+            "SKIP_CONNECTOR": "N",
+            "IMPORTANT_CONNECTOR": "N",
+            "NO_SESSION_OL": "N",
+            "FAKE_RELATION": "0",
+            "SKIP_URL_INDEX": "N",
+            "COMMAND_CONTEXT": "TEXTAREA",
+            "CHAT_USER_COUNT": "2",
+            "PLATFORM_CONTEXT": "web",
+            "MESSAGE_ID": "707620",
+            "CHAT_TYPE": "P",
+            "LANGUAGE": "ru"
+        },
+        "USER": {
+            "ID": "1478",
+            "NAME": "Сергей Каячков",
+            "FIRST_NAME": "Сергей",
+            "LAST_NAME": "Каячков",
+            "WORK_POSITION": "Разработчик",
+            "GENDER": "M",
+            "IS_BOT": "N",
+            "IS_CONNECTOR": "N",
+            "IS_NETWORK": "N",
+            "IS_EXTRANET": "N"
+        }
+    },
+    "ts": "1777385575",
+    "auth": {
+        "domain": "truesalessystem.bitrix24.ru",
+        "client_endpoint": "bitrix24.ru",
+        "server_endpoint": "bitrix24.tech",
+        "member_id": "56739d1284b26f0b8d9aad8bd035ff53",
+        "application_token": "vgz8ngc70qgd0j8jeyhu519fhabqsbun"
+    }
+}
