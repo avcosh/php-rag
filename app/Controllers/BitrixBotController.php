@@ -31,9 +31,7 @@ final class BitrixBotController extends BaseController
     {
         try {
             // 1. Извлекаем ВСЕ сырые данные POST запроса, прилетевшие от Битрикс24
-            // Если данные пришли в формате JSON (наш тест в Git Bash) — берем их через getJSON
-           // Если данные пришли формой (реальный Битрикс) — берем их через getPost
-           $rawPostData = $this->request->getJSON(true) ?? $this->request->getPost();
+            $rawPostData = $this->request->getPost();
 
 			
 			

@@ -1,69 +1,65 @@
-# CodeIgniter 4 Application Starter
+🤖 PHP RAG Sales Assistant for Bitrix24AI-ассистент менеджера по продажам — это интеллектуальный
+ чат-бот для Битрикс24, построенный на архитектуре RAG (Retrieval-Augmented Generation). 
+ Сервис автоматически изучает внутренние документы компании (тарифы, регламенты, КП) 
+ и мгновенно отвечает на вопросы сотрудников, исключая человеческий фактор и ускоряя 
+ закрытие сделок.
+ 
+ 🚀 Ключевые возможности
+ Умный поиск по базе знаний (RAG): Бот выдает ответы строго на основе
+ загруженных документов компании, не придумывая лишнего.
+ Мультиформатный импорт: 
+ Парсинг документов любых форматов (.docx, .pdf, .txt, .xlsx и др.).
+ Интеграция с Битрикс24: Работает прямо в привычном интерфейсе корпоративного чата 
+ через исходящие вебхуки.
+ Высокая точность: Использование продвинутых векторных 
+ эмбеддингов от OpenAI и молниеносного поиска в Qdrant.
+ Гибкая языковая модель: Финальная генерация ответов через ИИ-агента Timeweb Cloud.
+ 
+ 🛠 Технологический стек
+ Backend Framework: CodeIgniter4
+ AI Embeddings: OpenAI API (генерация векторных представлений)
+ Vector Database: Qdrant (хранение и поиск семантических векторов)
+ LLM Orchestration: Timeweb AI-агент (генерация финального ответа)
+ Platform Integration: Bitrix24 Webhooks
+ 
+ 
+ 🔄 Архитектура и принцип работы
+ Приложение разделено на два независимых и эффективных блока:
+ 1. Фоновый импорт и индексация документов (CLI)
+ Служебная консольная команда парсит файлы компании, переводит текст в векторы
+ и сохраняет их в базу данных.
+ 
+ php spark rag:ingest
 
-## What is CodeIgniter?
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+Шаг 1: Скрипт читает документы компании (.docx, .pdf, .txt, .xlsx).
+Шаг 2: Текст разбивается на смысловые фрагменты (чанги).
+Шаг 3: Фрагменты отправляются в OpenAI API для создания векторных эмбеддингов.
+Шаг 4: Векторы и исходный текст сохраняются в коллекцию Qdrant.
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+2. Обработка запросов пользователей (Runtime)
+Процесс генерации ответа в режиме реального времени:
+Менеджер пишет вопрос о тарифах или условиях в чат Битрикс24.
+Битрикс24 отправляет данные в приложение через исходящий вебхук.
+Приложение конвертирует вопрос пользователя в вектор через OpenAI.
+Выполняется семантический поиск похожих фрагментов (контекста) в Qdrant.
+Формируется обогащенный промпт: Вопрос пользователя + Релевантный контекст из документов.
+Запрос отправляется ИИ-агенту Timeweb, который генерирует точный и аргументированный ответ.
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+🛡 Безопасность данных
+Использование архитектуры RAG гарантирует, что ИИ-модель использует только 
+верифицированную информацию из ваших документов. Ответы формируются в рамках строго
+ заданного контекста, что полностью исключает галлюцинации нейросети и утечку 
+ конфиденциальных данных во внешние обучающие выборки.
+ 
+ 
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
 
-## Installation & updates
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
 
-## Setup
-
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
-
-## Important Change with index.php
-
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
-
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
-
-**Please** read the user guide for a better explanation of how CI4 works!
-
-## Repository Management
-
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
-
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
-
-## Server Requirements
-
-PHP version 8.2 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+ 
+ 
+ 
+ 
+ 
