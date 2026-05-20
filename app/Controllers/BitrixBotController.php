@@ -20,7 +20,7 @@ use App\Crest\Crest;
 
 /**
  * Тонкий контроллер CodeIgniter 4 для обработки входящих вебхуков от чат-бота Битрикс24.
- * Наследуется строго от локального BaseController приложения компании TSL.
+ * Наследуется от локального BaseController 
  */
 final class BitrixBotController extends BaseController
 {
